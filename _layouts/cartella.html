@@ -8,13 +8,15 @@ layout: base
     netlifyIdentity.on('init', user => {
       if (!user) {
         // Nessun utente loggato → redirect
-        window.location.href = '/404.html';
+        window.location.href = '/login.html';
       }
     });
     netlifyIdentity.init();
   });
 </script>
 
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-italia@2.16.0/dist/css/bootstrap-italia.min.css" rel="stylesheet">
 
 <div class="block listing simpleCard">
   <div class="public-ui">
@@ -23,7 +25,7 @@ layout: base
         <div class="simple-card-compact-template">
           <div class="row">
             <div class="col">
-              <h2 class="mb-4 mt-5 title-bottom-line">Links</h2>
+              <h2 class="mb-4 mt-5 title-bottom-line">Sei in: {{ page.title }}</h2>
             </div>
           </div>
           <div class="card-wrapper card-teaser-wrapper card-teaser-wrapper-equal card-teaser-block-3 mb-3">
@@ -35,6 +37,10 @@ layout: base
                   <h3 class="card-title">
                     <a data-element="custom-category-link" href="{{ link.url }}">{{ link.name }}</a>
                   </h3>
+                  <p>
+                    | {{ link.title }} <br>|  {{ link.url }}
+                    <b>Collezione:</b> {{ page.title }}
+                  </p>
                 </div>
               </div>
             {% endfor %}
