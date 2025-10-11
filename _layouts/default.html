@@ -10,6 +10,18 @@
   <link rel="icon" href="/images/social/logo.svg">
 
   
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    netlifyIdentity.on('init', user => {
+      if (!user) {
+        // Nessun utente loggato → redirect
+        window.location.href = '/admin/';
+      }
+    });
+    netlifyIdentity.init();
+  });
+</script>
   
   <link rel="stylesheet" href="https://18f.it/css/style.min.a1be76d6e5b9199325254d0c59f2120db6f208298ee3becc68c8e0a1893e2b41.css">
   
